@@ -14,10 +14,10 @@ class LCStudentAPI(GenericAPIView,ListModelMixin,CreateModelMixin):
 
 class UDRStudentAPI(GenericAPIView,UpdateModelMixin,RetrieveModelMixin,DestroyModelMixin):
      queryset = Student.objects.all()
-     StudentSerializer= StudentSerializer
+     serializer_class= StudentSerializer
 
      def get(self,request,*args, **kwargs):
-         return self.get(request,*args, **kwargs)
+         return self.retrieve(request,*args, **kwargs)
      def put(self,request,*args, **kwargs):
          return self.update(request,*args, **kwargs)
      def delete(self,request,*args, **kwargs):
